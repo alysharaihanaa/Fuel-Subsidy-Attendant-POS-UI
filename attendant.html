@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fuel Subsidy — Attendant System</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="attendant.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>⛽ Attendant System</h1>
+      <p>Fuel Subsidy Verification & Fraud Detection</p>
+    </header>
+
+    <div class="card">
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="attendant_reg">Register Attendant</button>
+        <button class="tab-btn" data-tab="scan">Scan Customer QR</button>
+        <button class="tab-btn" data-tab="fraud">Fraud Detection</button>
+      </div>
+
+      <!-- REGISTER ATTENDANT -->
+      <div id="attendant_reg" class="tab-panel">
+        <div class="two-col">
+          <div>
+            <label>Attendant ID (Format: ATD1234)</label>
+            <input id="attd_id" type="text" placeholder="Enter Attendant ID" />
+
+            <button class="btn" id="btn_reg_attd">Register Attendant</button>
+          </div>
+
+          <div>
+            <label>Registration Output</label>
+            <div id="attd_output" class="output">No registration yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCAN CUSTOMER -->
+      <div id="scan" class="tab-panel" style="display:none;">
+        <div class="two-col">
+          <div>
+            <label>Enter Customer MyKad (12 digits)</label>
+            <input id="scan_ic" type="text" placeholder="e.g. 990102145678" />
+
+            <label>Liters to Purchase</label>
+            <input id="scan_liters" type="number" min="1" max="30" value="1" />
+            <button class="btn" id="btn_open_scan_popup">Open QR Scanner</button>
+            <button class="btn" id="btn_scan_ic">Process Purchase</button>
+          </div>
+
+          <div>
+            <label>Scan Output</label>
+            <div id="scan_output" class="output">No scan yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAUD DETECTION -->
+      <div id="fraud" class="tab-panel" style="display:none;">
+        <h3>Record Transaction</h3>
+
+        <div class="two-col">
+          <div>
+            <label>Customer MyKad</label>
+            <input id="f_ic" type="text" />
+
+            <label>Station Name</label>
+            <input id="f_station" type="text" placeholder="Station ABC" />
+
+            <label>Distance (KM from previous station)</label>
+            <input id="f_distance" type="number" step="0.1" min="0" />
+
+            <button class="btn" id="btn_add_fraud_tx">Add Transaction</button>
+          </div>
+
+          <div>
+            <label>Transaction Added</label>
+            <div id="fraud_add_output" class="output">No transaction added yet.</div>
+          </div>
+        </div>
+
+        <h3>Run Fraud Detection</h3>
+        <button class="btn" id="btn_run_fraud">Run Fraud Check</button>
+        <button class="btn secondary" id="btn_clear_fraud">Clear Fraud Data</button>
+
+        <div id="fraud_output" class="output">No fraud check yet.</div>
+      </div>
+
+    </div>
+
+    <footer>Fuel Subsidy — Attendant Interface</footer>
+  </div>
+  
+    <!-- QR SCAN POPUP -->
+    <div id="qr_popup" class="modal-overlay">
+    <div class="modal-box">
+        <h2>📷 Scan QR Here</h2>
+        <p>Please scan the customer's QR Code.</p>
+
+        <div class="modal-buttons">
+        <button class="btn" id="popup_success">Scan Successful</button>
+        <button class="btn secondary" id="popup_fail">Scan Not Successful</button>
+        </div>
+    </div>
+    </div>
+
+  <script src="attendant.js"></script>
+  
+</body>
+</html>
